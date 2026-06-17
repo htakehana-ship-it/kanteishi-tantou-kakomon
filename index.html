@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>不動産鑑定士 短答過去問</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Official MLIT archive</p>
+          <h1>不動産鑑定士 短答過去問</h1>
+        </div>
+        <div class="topbar-actions">
+          <a class="source-link" href="https://www.mlit.go.jp/totikensangyo/kanteishi/shiken02.html" target="_blank" rel="noreferrer">国交省ページ</a>
+          <button class="ghost-button" id="resetProgressButton" type="button">進捗リセット</button>
+        </div>
+      </header>
+
+      <section class="filterbar" aria-label="絞り込み">
+        <div class="control-group">
+          <span class="control-label">年度</span>
+          <div class="segmented" id="yearControls"></div>
+        </div>
+        <div class="control-group">
+          <span class="control-label">科目</span>
+          <div class="segmented" id="subjectControls"></div>
+        </div>
+        <div class="control-group">
+          <span class="control-label">表示</span>
+          <div class="segmented" id="modeControls">
+            <button type="button" data-mode="all">全問</button>
+            <button type="button" data-mode="unanswered">未解答</button>
+            <button type="button" data-mode="missed">誤答</button>
+            <button type="button" data-mode="flagged">復習</button>
+          </div>
+        </div>
+        <label class="search-box">
+          <span>検索</span>
+          <input id="searchInput" type="search" autocomplete="off" placeholder="キーワード">
+        </label>
+      </section>
+
+      <main class="workspace">
+        <aside class="question-index" aria-label="問題一覧">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Current set</p>
+              <h2 id="setTitle">問題一覧</h2>
+            </div>
+            <span class="count-pill" id="filteredCount">0問</span>
+          </div>
+          <div class="index-grid" id="questionIndex"></div>
+        </aside>
+
+        <section class="question-panel" aria-live="polite">
+          <div class="question-toolbar">
+            <div>
+              <p class="eyebrow" id="questionMeta">-</p>
+              <h2 id="questionTitle">問題</h2>
+            </div>
+            <button class="flag-button" id="flagButton" type="button" aria-pressed="false">復習</button>
+          </div>
+
+          <article class="question-body">
+            <p id="questionText"></p>
+            <div class="choices" id="choiceList"></div>
+          </article>
+
+          <div class="answer-panel" id="answerPanel" hidden>
+            <div>
+              <p class="answer-label">正解</p>
+              <p class="answer-text" id="answerText"></p>
+            </div>
+            <p class="result-text" id="resultText"></p>
+          </div>
+
+          <div class="primary-actions">
+            <button class="secondary-button" id="prevButton" type="button">前へ</button>
+            <button class="primary-button" id="revealButton" type="button">答え合わせ</button>
+            <button class="secondary-button" id="nextButton" type="button">次へ</button>
+            <button class="ghost-button" id="randomButton" type="button">ランダム</button>
+          </div>
+        </section>
+
+        <aside class="study-panel" aria-label="学習状況">
+          <div class="stats-grid">
+            <div class="stat">
+              <span>解答済み</span>
+              <strong id="answeredStat">0</strong>
+            </div>
+            <div class="stat">
+              <span>正答率</span>
+              <strong id="accuracyStat">0%</strong>
+            </div>
+            <div class="stat">
+              <span>復習</span>
+              <strong id="flaggedStat">0</strong>
+            </div>
+            <div class="stat">
+              <span>表示中</span>
+              <strong id="visibleStat">0</strong>
+            </div>
+          </div>
+
+          <div class="source-panel">
+            <p class="eyebrow">Source PDFs</p>
+            <h2>公式PDF</h2>
+            <div class="pdf-links" id="pdfLinks"></div>
+          </div>
+
+          <div class="review-panel">
+            <p class="eyebrow">Session</p>
+            <h2>直近の解答</h2>
+            <div class="history-list" id="historyList"></div>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="site-footer">
+        <p>出典：<a href="https://www.mlit.go.jp/totikensangyo/kanteishi/shiken02.html" target="_blank" rel="noreferrer">国土交通省ウェブサイト「不動産鑑定士試験 試験結果情報」</a>を加工して作成。</p>
+        <p>このアプリは国土交通省公式アプリではありません。学習補助用として公開しています。</p>
+      </footer>
+    </div>
+
+    <script src="data/questions.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
